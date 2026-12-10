@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER — Coffee with a pulse</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe8;--ink:#141110;--muted:#7b736b;--accent:#c2552a;--line:#e2dbd0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px 44px}
+.logo{font-weight:600;letter-spacing:.32em;font-size:14px}
+.logo i{color:var(--accent);font-style:normal}
+nav ul{display:flex;gap:30px;list-style:none;font-size:13px;color:var(--muted)}
+.btn{background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:10px 18px;border-radius:999px;text-decoration:none;letter-spacing:.02em}
+.btn.acc{background:var(--accent)}
+
+/* pinned cinematic stage */
+#stage{height:400vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.figure{position:absolute;left:50%;bottom:-2vh;height:96vh;aspect-ratio:4/5;transform:translateX(-50%)}
+.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;will-change:transform,opacity}
+.copy{position:absolute;left:44px;top:31vh;width:360px}
+.copy .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.copy h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:76px;line-height:.95;letter-spacing:-.01em}
+.copy h1 em{color:var(--accent)}
+.copy p{color:var(--muted);margin-top:18px;max-width:300px}
+.copy .row{display:flex;gap:10px;margin-top:22px}
+.phase{position:absolute;inset:0;opacity:0}
+.side{position:absolute;right:44px;top:34vh;width:220px;text-align:right;font-size:13px;color:var(--muted)}
+.side b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;color:var(--ink);line-height:1}
+.ticker{position:absolute;left:44px;right:44px;bottom:26px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.dots{position:absolute;right:44px;bottom:70px;display:flex;gap:8px}
+.dots span{width:22px;height:3px;border-radius:3px;background:var(--line)}
+.dots span.on{background:var(--ink)}
+
+/* menu */
+#menu{padding:120px 44px 100px;background:#fff}
+#menu .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:46px}
+#menu h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:84px;line-height:.95}
+#menu h2 em{color:var(--accent)}
+.tabs{display:flex;gap:8px}.tabs span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px}.tabs span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;margin-bottom:18px}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .t{display:flex;justify-content:space-between;align-items:baseline}
+.card h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:28px}
+.card .p{color:var(--accent);font-weight:600}
+.card small{color:var(--muted)}
+.add{margin-top:14px;display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600}
+footer{background:var(--ink);color:#d8d0c6;padding:80px 44px;display:flex;justify-content:space-between;align-items:end}
+footer h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:96px;line-height:.9;color:#fff}
+footer h2 em{color:#e7865c}
+</style>
+</head>
+<body>
+<nav><div class="logo">EMB<i>E</i>R</div><ul><li>Menu</li><li>Beans</li><li>Story</li><li>Visit</li></ul><a class="btn acc" href="#menu">Order ahead</a></nav>
+
+<section id="stage"><div class="pin">
+  <div class="figure">
+    <img id="p0" src="img/portrait-cut.png" alt="">
+    <img id="p1" src="img/pose-pour-cut.png" alt="">
+    <img id="p2" src="img/pose-beans-cut.png" alt="">
+    <img id="p3" src="img/pose-serve-cut.png" alt="">
+  </div>
+  <div class="phase" id="c0"><div class="copy"><div class="eyebrow">Specialty coffee · Est. 2016</div><h1>Coffee.<br><em>With a pulse.</em></h1><p>Small-batch roasts and a bar that never phones it in.</p><div class="row"><a class="btn" href="#menu">See the menu</a></div></div><div class="side"><b>4.9★</b>2,400 regulars can't be wrong</div></div>
+  <div class="phase" id="c1"><div class="copy"><div class="eyebrow">01 — The pour</div><h1>Poured<br><em>with intent.</em></h1><p>Every flat white is steamed to 62°C and poured by hand. No shortcuts.</p></div><div class="side"><b>62°</b>the perfect milk</div></div>
+  <div class="phase" id="c2"><div class="copy"><div class="eyebrow">02 — The beans</div><h1>Roasted<br><em>every Thursday.</em></h1><p>Fourteen origins a year, roasted in-house in 12kg batches.</p></div><div class="side"><b>14</b>origins this year</div></div>
+  <div class="phase" id="c3"><div class="copy"><div class="eyebrow">03 — Order ahead</div><h1>Skip<br><em>the queue.</em></h1><p>Order on your way in. It's ready when you are.</p><div class="row"><a class="btn acc" href="#menu">Order ahead</a></div></div><div class="side"><b>3 min</b>average pickup</div></div>
+  <div class="dots"><span></span><span></span><span></span><span></span></div>
+  <div class="ticker"><span>Open daily 7–18</span><span>Scroll</span><span>12 Mill Lane</span></div>
+</div></section>
+
+<section id="menu">
+  <div class="head"><h2>Pick your<br><em>favourite.</em></h2><div class="tabs"><span class="on">All</span><span>Coffee</span><span>Bakery</span><span>Beans</span></div></div>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="img/m-latte.jpg" alt=""></div><div class="t"><h3>Flat white</h3><span class="p">$4.5</span></div><small>Double ristretto, silky milk</small><br><span class="add">+ Add</span></div>
+    <div class="card"><div class="ph"><img src="img/m-pour.jpg" alt=""></div><div class="t"><h3>Pour-over</h3><span class="p">$5.5</span></div><small>Rotating single origin</small><br><span class="add">+ Add</span></div>
+    <div class="card"><div class="ph"><img src="img/m-pastry.jpg" alt=""></div><div class="t"><h3>Cardamom bun</h3><span class="p">$4</span></div><small>Out of the oven at 7am</small><br><span class="add">+ Add</span></div>
+    <div class="card"><div class="ph"><img src="img/m-beans.jpg" alt=""></div><div class="t"><h3>House roast</h3><span class="p">$16</span></div><small>250g · cocoa, cherry</small><br><span class="add">+ Add</span></div>
+  </div>
+</section>
+<footer><h2>Come in,<br><em>stay a while.</em></h2><div>12 Mill Lane · Open daily 7–18<br>hello@embercoffee.example</div></footer>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const imgs=[0,1,2,3].map(i=>document.getElementById('p'+i));
+const copy=[0,1,2,3].map(i=>document.getElementById('c'+i));
+const dots=[...document.querySelectorAll('.dots span')];
+let intro=1; // 0 = extreme close-up on the eyes, 1 = normal
+window.setIntro=k=>{intro=k;update();};
+function update(){
+  const st=document.getElementById('stage'), range=st.offsetHeight-innerHeight;
+  const p=clamp(scrollY/range)*3.999; // 0..4 phases
+  const i=Math.floor(p), f=p-i;
+  imgs.forEach((im,k)=>{
+    let o=0, dx=0, s=1;
+    if(k===i){o=f<.82?1:1-(f-.82)/.18; dx=-f*30; s=1+f*.04;}
+    else if(k===i+1&&f>.82){o=(f-.82)/.18; dx=(1-o)*60; s=.97+.03*o;}
+    if(k===0){const z=1+2.6*(1-intro)**2; s*=z; im.style.transformOrigin='50% 30%';}
+    im.style.opacity=o; im.style.transform=`translateX(${dx}px) scale(${s})`;
+  });
+  copy.forEach((c,k)=>{
+    let o=k===i?(f<.6?1:1-(f-.6)/.2):(k===i+1&&f>.84?(f-.84)/.16:0); o=clamp(o);
+    if(k===0) o*=clamp((intro-.6)/.4);
+    c.style.opacity=o; c.style.transform=`translateY(${(1-o)*18}px)`;
+  });
+  dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+}
+window.update=update; addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+</script>
+</body>
+</html>
