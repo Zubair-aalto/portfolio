@@ -73,6 +73,28 @@ section{padding:110px 0}
 .soon p{color:var(--muted);font-size:14px}
 .soon.offer{background:linear-gradient(135deg,#2a1d14,#1b1612);border:1px solid #4a3324}
 
+
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.proj:hover{border-color:#4a3a2e}
+.pv{position:relative;display:block;aspect-ratio:4/5;background:#0a0807;overflow:hidden}
+.pv video{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;transform:scale(1.02);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .pv video{transform:scale(1.06)}
+.live{position:absolute;top:14px;left:14px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(13,11,9,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#8fe3a3;padding:6px 11px;border-radius:999px}
+.live.concept{color:var(--accent)}
+.pi{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pi h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1;margin:10px 0 12px}
+.pi p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.feat{margin-bottom:18px}
+.visit{margin-top:auto;font-weight:600;font-size:14px;color:var(--accent);display:inline-flex;gap:6px}
+.visit span{transition:transform .2s}.visit:hover span{transform:translate(2px,-2px)}
+.proj.yours{padding:34px;justify-content:center;gap:16px;background:linear-gradient(160deg,#2a1d14,#1b1612);border-color:#4a3324;min-height:420px}
+.proj.yours h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1}
+.proj.yours p{color:var(--muted)}
+.proj.yours .btn{align-self:flex-start}
+@media(max-width:1000px){.projects{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.projects{grid-template-columns:1fr}}
 .mock{background:var(--bg2);border-block:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
@@ -152,12 +174,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div>
       <div class="eyebrow">Web designer · Small business · Worldwide</div>
       <h1>Websites that bring customers <em>in.</em></h1>
-      <p>I design cinematic, mobile-first websites for cafés, salons and local businesses — with booking, ordering and maps built in. Free homepage mockup in 24 hours. Live in 7 days.</p>
+      <p>I design cinematic, mobile-first websites for cafés, bakeries, shops and local services — with booking, ordering and maps built in. Free homepage mockup in 24 hours. Live in 7 days.</p>
       <div class="cta">
         <a class="btn primary js-wa" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1-1.6-1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg>Get my free mockup</a>
         <a class="btn ghost" href="#work">See the work</a>
       </div>
-      <div class="trust"><div><b>24h</b>free mockup</div><div><b>7 days</b>to launch</div><div><b>100%</b>mobile-first</div></div>
+      <div class="trust"><div><b>6</b>live client sites</div><div><b>24h</b>free mockup</div><div><b>7 days</b>to launch</div></div>
     </div>
     <div class="phone"><video src="media/cafe-reel.mp4" poster="media/cafe-reel.jpg" autoplay muted loop playsinline></video></div>
   </header>
@@ -169,23 +191,79 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="head reveal"><div><div class="eyebrow">Selected work</div><h2>Built to stop the <em>scroll.</em></h2></div><p>Concept builds for real kinds of businesses. A new one drops on Instagram every week.</p></div>
-  <div class="work">
-    <article class="case reveal">
-      <div class="vid"><video src="media/cafe-reel.mp4" poster="media/cafe-reel.jpg" autoplay muted loop playsinline></video></div>
-      <div class="info">
-        <div><span class="tag">Café</span><span class="tag">Concept</span><span class="tag">Order ahead</span></div>
-        <h3>Ember Coffee</h3>
-        <p>A specialty café site where the barista changes with every scroll — pour, roast, serve — ending on a menu customers can order from.</p>
-        <ul><li>Scroll-driven hero story</li><li>Order-ahead menu</li><li>Hours & map up front</li></ul>
-        <a class="btn ghost" href="work/ember-cafe/" target="_blank" rel="noopener">View live demo →</a>
+  <div class="head reveal"><div><div class="eyebrow">Selected work</div><h2>Real businesses. <em>Live sites.</em></h2></div><p>Cafés, bakeries, shops and local services across Finland — every one of these is live right now. Tap a video to visit.</p></div>
+  <div class="projects">
+    <article class="proj reveal">
+      <a class="pv" href="https://zubair-aalto.github.io/kulma-cafe/" target="_blank" rel="noopener" aria-label="Visit Kulma Café"><video src="media/work/kulma.mp4" poster="media/work/kulma.jpg" muted loop playsinline preload="none"></video><span class="live">● Live</span></a>
+      <div class="pi">
+        <div class="cat">Café · Espoo</div>
+        <h3>Kulma Café</h3>
+        <p>An immersive 3D café site — a real cappuccino that spins and travels between sections, a coffee-bean parallax background, and a live “open now” status.</p>
+        <div class="feat"><span class="tag">3D & WebGL</span><span class="tag">Scroll scenes</span><span class="tag">Live hours</span></div>
+        <a class="visit" href="https://zubair-aalto.github.io/kulma-cafe/" target="_blank" rel="noopener">zubair-aalto.github.io/kulma-cafe <span>↗</span></a>
       </div>
     </article>
-    <div class="next">
-      <div class="soon reveal"><div><span class="tag">Barber</span><span class="tag">In the studio</span></div><div><h4>Next up: a barbershop that books itself.</h4><p>Follow along on Instagram.</p></div></div>
-      <div class="soon reveal"><div><span class="tag">Nail studio</span><span class="tag">In the studio</span></div><div><h4>Then: a nail studio with a gallery that sells.</h4><p>Follow along on Instagram.</p></div></div>
-      <a class="soon offer reveal js-wa" href="#contact"><div class="eyebrow">Your business here</div><div><h4>Want yours to be the next one?</h4><p>Send me your business name — I'll design your homepage idea for free.</p></div></a>
-    </div>
+    <article class="proj reveal">
+      <a class="pv" href="https://thedemowebsite.eu" target="_blank" rel="noopener" aria-label="Visit Café Anh"><video src="media/work/cafeanh.mp4" poster="media/work/cafeanh.jpg" muted loop playsinline preload="none"></video><span class="live">● Live</span></a>
+      <div class="pi">
+        <div class="cat">Coffee house · Helsinki</div>
+        <h3>Café Anh</h3>
+        <p>A Vietnamese coffee house in Kallio — slow-drip phin coffee as the hero, a warm editorial menu and a gallery of the space.</p>
+        <div class="feat"><span class="tag">Menu</span><span class="tag">Gallery</span><span class="tag">Visit & map</span></div>
+        <a class="visit" href="https://thedemowebsite.eu" target="_blank" rel="noopener">thedemowebsite.eu <span>↗</span></a>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <a class="pv" href="https://velvetcrumbs.eu" target="_blank" rel="noopener" aria-label="Visit Velvet Crumbs"><video src="media/work/velvetcrumbs.mp4" poster="media/work/velvetcrumbs.jpg" muted loop playsinline preload="none"></video><span class="live">● Live</span></a>
+      <div class="pi">
+        <div class="cat">Bakery · Turku</div>
+        <h3>Velvet Crumbs</h3>
+        <p>Handmade stuffed cookies, sold through a pre-order box builder with delivery across Turku, Raisio and Kaarina.</p>
+        <div class="feat"><span class="tag">Pre-order shop</span><span class="tag">Box builder</span><span class="tag">EN / FI / SV</span></div>
+        <a class="visit" href="https://velvetcrumbs.eu" target="_blank" rel="noopener">velvetcrumbs.eu <span>↗</span></a>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <a class="pv" href="https://athic.eu" target="_blank" rel="noopener" aria-label="Visit Athic"><video src="media/work/athic.mp4" poster="media/work/athic.jpg" muted loop playsinline preload="none"></video><span class="live">● Live</span></a>
+      <div class="pi">
+        <div class="cat">Sports shop · Finland</div>
+        <h3>Athic</h3>
+        <p>An online store for cricket bats, gear and football kits — its own product line, plus bat services like oiling and knocking-in.</p>
+        <div class="feat"><span class="tag">E-commerce</span><span class="tag">Product line</span><span class="tag">Services</span></div>
+        <a class="visit" href="https://athic.eu" target="_blank" rel="noopener">athic.eu <span>↗</span></a>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <a class="pv" href="https://almomin.eu" target="_blank" rel="noopener" aria-label="Visit Almo’min"><video src="media/work/almomin.mp4" poster="media/work/almomin.jpg" muted loop playsinline preload="none"></video><span class="live">● Live</span></a>
+      <div class="pi">
+        <div class="cat">Bookshop · Finland</div>
+        <h3>Almo’min</h3>
+        <p>An online shop for Islamic children's books, with curated bundles, collections and a clean, friendly catalogue.</p>
+        <div class="feat"><span class="tag">E-commerce</span><span class="tag">Bundles</span><span class="tag">Catalogue</span></div>
+        <a class="visit" href="https://almomin.eu" target="_blank" rel="noopener">almomin.eu <span>↗</span></a>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <a class="pv" href="https://halluredrop.com" target="_blank" rel="noopener" aria-label="Visit HallureDrop"><video src="media/work/halluredrop.mp4" poster="media/work/halluredrop.jpg" muted loop playsinline preload="none"></video><span class="live">● Live</span></a>
+      <div class="pi">
+        <div class="cat">Airport taxi · Helsinki</div>
+        <h3>HallureDrop</h3>
+        <p>Helsinki airport transfers and taxi booking with a live route planner, fixed-route prices and WhatsApp booking.</p>
+        <div class="feat"><span class="tag">Online booking</span><span class="tag">Route planner</span><span class="tag">WhatsApp</span></div>
+        <a class="visit" href="https://halluredrop.com" target="_blank" rel="noopener">halluredrop.com <span>↗</span></a>
+      </div>
+    </article>
+    <article class="proj reveal">
+      <a class="pv" href="work/ember-cafe/" target="_blank" rel="noopener" aria-label="View Ember Coffee demo"><video src="media/cafe-reel.mp4" poster="media/cafe-reel.jpg" muted loop playsinline preload="none"></video><span class="live concept">Concept</span></a>
+      <div class="pi">
+        <div class="cat">Café · Concept</div>
+        <h3>Ember Coffee</h3>
+        <p>A cinematic concept where the barista changes with every scroll — pour, roast, serve — ending on an order-ahead menu.</p>
+        <div class="feat"><span class="tag">Scroll story</span><span class="tag">Order ahead</span></div>
+        <a class="visit" href="work/ember-cafe/" target="_blank" rel="noopener">View demo <span>↗</span></a>
+      </div>
+    </article>
+    <a class="proj yours reveal js-wa" href="#contact"><div class="eyebrow">Your business here</div><h3>Want yours to be <em>next?</em></h3><p>Send me your business name — I'll design your homepage idea for free, within 24 hours.</p><span class="btn primary">Get my free mockup →</span></a>
   </div>
 </div></section>
 
@@ -257,6 +335,8 @@ document.querySelectorAll('.js-ig').forEach(a => a.href = `https://instagram.com
 document.getElementById('yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(()=>{}); } else v.pause(); }), { threshold: .25 });
+document.querySelectorAll('.pv video').forEach(v => vio.observe(v));
 </script>
 </body>
 </html>
