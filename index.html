@@ -7,7 +7,7 @@
 <meta name="description" content="Fast, beautiful websites for cafés, bakeries, shops and local services. Six live client sites. Free homepage mockup in 24 hours.">
 <meta property="og:title" content="Zubair Farooqi — Websites people actually remember">
 <meta property="og:description" content="Six live client sites. Free homepage mockup in 24h.">
-<meta property="og:image" content="media/work/kulma.jpg">
+<meta property="og:image" content="media/work/velvetcrumbs.jpg">
 <meta name="theme-color" content="#F4F3EF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,17 +250,17 @@ details p{color:var(--ink-2);margin-top:14px;max-width:620px}
   </div>
   <div class="stage">
     <canvas id="gl" aria-label="3D laptop and phone showing live client websites"></canvas>
-    <div class="fallback" style="background-image:url(media/work/kulma.jpg)"></div>
+    <div class="fallback" style="background-image:url(media/work/velvetcrumbs.jpg)"></div>
     <div class="switch" role="group" aria-label="Choose which site plays on the devices">
       <span class="label">Now playing</span>
-      <button class="on" data-k="kulma">Kulma Café</button><button data-k="velvetcrumbs">Velvet Crumbs</button><button data-k="cafeanh">Café Anh</button>
+      <button class="on" data-k="velvetcrumbs">Velvet Crumbs</button><button data-k="kulma">Kulma Café</button><button data-k="cafeanh">Café Anh</button>
     </div>
   </div>
 </header>
 
 <div class="clients" aria-label="Clients"><div class="mq">
-  <span>Kulma Café</span><span>Velvet Crumbs</span><span>Café Anh</span><span>Athic</span><span>Almo’min</span><span>HallureDrop</span>
-  <span>Kulma Café</span><span>Velvet Crumbs</span><span>Café Anh</span><span>Athic</span><span>Almo’min</span><span>HallureDrop</span>
+  <span>Velvet Crumbs</span><span>Kulma Café</span><span>Café Anh</span><span>Athic</span><span>Almo’min</span><span>HallureDrop</span>
+  <span>Velvet Crumbs</span><span>Kulma Café</span><span>Café Anh</span><span>Athic</span><span>Almo’min</span><span>HallureDrop</span>
 </div></div>
 
 <section id="work"><div class="wrap">
@@ -352,8 +352,8 @@ const CONTACT = {
 };
 /* ========================================== */
 const PROJECTS = [
-  { k:"kulma", name:"Kulma Café", cat:"Café · Espoo", url:"https://zubair-aalto.github.io/kulma-cafe/", desc:"An immersive 3D café — a real cappuccino spins and travels between sections over a coffee-bean parallax.", chips:["3D & WebGL","Scroll scenes","Live hours"] },
   { k:"velvetcrumbs", name:"Velvet Crumbs", cat:"Bakery · Turku", url:"https://velvetcrumbs.eu", desc:"Handmade stuffed cookies sold through a pre-order box builder, delivered across Turku, Raisio and Kaarina.", chips:["Pre-order shop","Box builder","EN · FI · SV"] },
+  { k:"kulma", name:"Kulma Café", cat:"Café · Espoo", url:"https://zubair-aalto.github.io/kulma-cafe/", desc:"An immersive 3D café — a real cappuccino spins and travels between sections over a coffee-bean parallax.", chips:["3D & WebGL","Scroll scenes","Live hours"] },
   { k:"cafeanh", name:"Café Anh", cat:"Coffee house · Helsinki", url:"https://thedemowebsite.eu", desc:"A Vietnamese coffee house in Kallio — slow-drip phin coffee as the hero, an editorial menu and the space itself.", chips:["Editorial menu","Gallery","Visit & map"] },
   { k:"athic", name:"Athic", cat:"Sports shop · Finland", url:"https://athic.eu", desc:"An online store for cricket bats, gear and football kits — its own product line plus bat services.", chips:["E-commerce","Own product line","Services"] },
   { k:"halluredrop", name:"HallureDrop", cat:"Airport taxi · Helsinki", url:"https://halluredrop.com", desc:"Helsinki airport transfers with a live route planner, fixed-route prices and instant WhatsApp booking.", chips:["Online booking","Route planner","WhatsApp"] },
@@ -465,14 +465,14 @@ pad.rotation.x = -Math.PI / 2; pad.position.set(0, .0905, .56); laptop.add(pad);
 const hinge = new THREE.Group(); hinge.position.set(0, .09, -1.08); laptop.add(hinge);
 const lid = new THREE.Mesh(new RoundedBoxGeometry(3.2, 2.12, .05, 5, .024), alu); lid.position.set(0, 1.06, .025); hinge.add(lid);
 const bezel = new THREE.Mesh(roundedPlane(3.14, 2.06, .06), new THREE.MeshBasicMaterial({ color: 0x0b0b0c })); bezel.position.set(0, 1.06, .0505); hinge.add(bezel);
-const lapMat = new THREE.MeshBasicMaterial({ map: posters.kulma.lap, toneMapped: false });
+const lapMat = new THREE.MeshBasicMaterial({ map: posters.velvetcrumbs.lap, toneMapped: false });
 const screen = new THREE.Mesh(roundedPlane(2.98, 1.8625, .025), lapMat); screen.position.set(0, 1.085, .051); hinge.add(screen);
 laptop.add(shadow(4.8, 3.4, .55));
 
 const phone = new THREE.Group(); world.add(phone);
 const body = new THREE.Mesh(new RoundedBoxGeometry(.98, 2.04, .1, 6, .045), new THREE.MeshStandardMaterial({ color: 0x2a2a2d, metalness: .75, roughness: .32 })); phone.add(body);
 const glass = new THREE.Mesh(roundedPlane(.95, 2.01, .13), new THREE.MeshBasicMaterial({ color: 0x050505 })); glass.position.z = .0505; phone.add(glass);
-const phMat = new THREE.MeshBasicMaterial({ map: posters.kulma.ph, toneMapped: false });
+const phMat = new THREE.MeshBasicMaterial({ map: posters.velvetcrumbs.ph, toneMapped: false });
 const phScreen = new THREE.Mesh(roundedPlane(.89, 1.93, .11), phMat); phScreen.position.z = .051; phone.add(phScreen);
 const island = new THREE.Mesh(roundedPlane(.26, .07, .035), new THREE.MeshBasicMaterial({ color: 0x000000 })); island.position.set(0, .88, .052); phone.add(island);
 const phShadow = shadow(1.9, 1.2, .3); world.add(phShadow);
@@ -490,7 +490,7 @@ function resize() {
 }
 resize(); addEventListener('resize', resize);
 
-let current = 'kulma';
+let current = 'velvetcrumbs';
 function show(k) {
   current = k;
   lapMat.map = posters[k].lap; phMat.map = posters[k].ph; lapMat.needsUpdate = phMat.needsUpdate = true;
@@ -500,10 +500,10 @@ function show(k) {
   lapV.play().catch(() => {}); phoneV.play().catch(() => {});
   document.querySelectorAll('.switch button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
 }
-const order = ['kulma', 'velvetcrumbs', 'cafeanh'];
+const order = ['velvetcrumbs', 'kulma', 'cafeanh'];
 let auto = reduce ? null : setInterval(() => show(order[(order.indexOf(current) + 1) % 3]), 9000);
 document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => { clearInterval(auto); auto = null; show(b.dataset.k); }));
-show('kulma');
+show('velvetcrumbs');
 addEventListener('pointerdown', () => { lapV.play().catch(() => {}); phoneV.play().catch(() => {}); }, { once: true });
 
 let mx = 0, my = 0, drag = false, lx = 0, spin = 0;
