@@ -136,6 +136,16 @@ components:
     padding: "28px 28px 34px"
 ---
 
+> **Direction changed on 2026-12-14: "Cinematic dark".** Where this note and the older sections below disagree, this note wins.
+>
+> - **Ground:** near-black `#0A0A0B` (surfaces `#111113`, `#18181B`), text `#F2EFEA` (secondary at 64%, tertiary at 40%), hairlines at 12–22% of the text colour, plus a quiet film-grain overlay.
+> - **Accent:** one warm peach, `#E7B19D`. It's used for the offer strip, the key process step, price dots and the "Most chosen" tag. The six muted set colours (clay, sage, teal, slate, oat, mushroom) are now only per-project glows, swatch dots and numerals.
+> - **Type:** Archivo only. The hero is uppercase at width 125 and weight 600, with one outlined word ("BE") and a pill of cycling client screens inside the headline.
+> - **No device mockups.** Client sites appear as raw screen recordings (`media/screens`, `media/mobile`) in rounded frames, never inside laptops or phones.
+> - **Structure:** hero → client-name marquee → showreel (Velvet Crumbs grows from card to near-full view on scroll) → project list with a cursor-following preview → six stacking project cards (desktop) → offer → services → process → prices → FAQ → closing with a giant fading wordmark.
+> - **Motion:** handled by Motion (motion.dev, plain-JS build from a CDN, v15.0.2). It runs the scroll scaling, card stacking, reveals, cursor preview and spring buttons. Without Motion the page is static and fully visible. Under reduced motion everything stops.
+
+
 # Design System: Zubair Farooqi — The Collection
 
 ## Overview
