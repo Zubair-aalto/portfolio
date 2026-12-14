@@ -7,10 +7,10 @@
 <meta name="description" content="Six live websites for cafés, bakeries, shops and local services. Free homepage mockup by tomorrow.">
 <meta property="og:title" content="Zubair Farooqi — Websites made to be wanted">
 <meta property="og:description" content="Six live client websites. Free homepage mockup by tomorrow.">
-<meta property="og:image" content="media/screens/velvetcrumbs.jpg">
+<meta property="og:image" content="media/screens/velvetcrumbs.jpg?v=2">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="preload" href="assets/fonts/archivo-wdth-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/screens/velvetcrumbs.jpg" as="image">
+<link rel="preload" href="media/screens/velvetcrumbs.jpg?v=2" as="image">
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
   src:url("assets/fonts/archivo-wdth-latin.woff2") format("woff2");}
@@ -392,7 +392,7 @@ details p{color:var(--fg-2);max-width:62ch;padding:0 60px 28px 0}
   <div class="stick">
     <span class="label spec dim">Featured · No. 01</span>
     <a class="card" id="reelCard" href="https://velvetcrumbs.eu" target="_blank" rel="noopener">
-      <video data-src="media/screens/velvetcrumbs.mp4" poster="media/screens/velvetcrumbs.jpg" muted loop playsinline preload="none"></video>
+      <video data-src="media/screens/velvetcrumbs.mp4?v=2" poster="media/screens/velvetcrumbs.jpg?v=2" muted loop playsinline preload="none"></video>
       <div class="cap">
         <div><span class="spec dim">Bakery, Turku</span><h2 class="disp">Velvet Crumbs</h2></div>
         <span class="visit">Visit the live site <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
@@ -546,7 +546,7 @@ const nn = i => String(i + 1).padStart(2, '0');
 
 /* hero: 3D ring of client screens (plain JS, no library needed) */
 const ring = document.getElementById('ring'), orbit = document.getElementById('orbit'), tilt = document.getElementById('tilt');
-ring.innerHTML = PROJECTS.map(p => `<div class="panel" style="--glow:color-mix(in oklab, ${p.set} 70%, transparent)"><img src="media/screens/${p.k}.jpg" alt="" draggable="false"><span>${p.name}</span></div>`).join('');
+ring.innerHTML = PROJECTS.map(p => `<div class="panel" style="--glow:color-mix(in oklab, ${p.set} 70%, transparent)"><img src="media/screens/${p.k}.jpg?v=2" alt="" draggable="false"><span>${p.name}</span></div>`).join('');
 const panels = [...ring.children], N = panels.length;
 let rot = 0, vel = 0, dragging = false, lastX = 0, ringR = 300, inViewHero = true;
 const layout = () => { const w = orbit.clientWidth, pw = Math.round(Math.min(380, Math.max(170, w * .56)));
@@ -584,7 +584,7 @@ document.getElementById('cards').innerHTML = PROJECTS.map((p, i) => `
         <div class="acts"><a class="btn sm" href="${p.url}" target="_blank" rel="noopener">Visit the live site <span class="c">${ext}</span></a></div>
       </div>
       <a class="media" href="${p.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <div class="screen"><video data-src="media/screens/${p.k}.mp4" poster="media/screens/${p.k}.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="screen"><video data-src="media/screens/${p.k}.mp4?v=2" poster="media/screens/${p.k}.jpg?v=2" muted loop playsinline preload="none"></video></div>
         ${p.phone ? `<div class="mob"><video data-src="media/mobile/${p.k}.mp4" poster="media/mobile/${p.k}.jpg" muted loop playsinline preload="none"></video></div>` : ''}
       </a>
     </div>
@@ -669,7 +669,7 @@ if (!still) import('https://cdn.jsdelivr.net/npm/motion@15.0.2/+esm').then(({ an
   // hover a project name: its live screen follows the cursor
   if (fine) {
     const peek = document.getElementById('peek'), list = document.getElementById('list');
-    peek.innerHTML = PROJECTS.map(p => `<img src="media/screens/${p.k}.jpg" alt="" data-k="${p.k}" style="opacity:0">`).join('');
+    peek.innerHTML = PROJECTS.map(p => `<img src="media/screens/${p.k}.jpg?v=2" alt="" data-k="${p.k}" style="opacity:0">`).join('');
     const spring = { type: 'spring', stiffness: 220, damping: 26, mass: .6 };
     let shown = false;
     animate(peek, { opacity: 0, scale: .6 }, { duration: 0 });
